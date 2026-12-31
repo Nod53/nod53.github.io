@@ -2,6 +2,10 @@
 import Base from '../layouts/Base.astro';
 import { omnibuses } from '../data/heresy';
 const total = omnibuses.reduce((n, o) => n + o.items.length, 0);
+// Stable progress IDs: omnibus numeral + title slug. Reordering the list
+// cannot move a tick onto a different entry.
+const slug = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const stableId = (numeral: string, item: string) => `${numeral.toLowerCase()}--${slug(item)}`;
 ---
 <Base title="Horus Heresy reading order" description="A 21-omnibus Horus Heresy reading order, kept at CalibanHQ with a personal progress tracker.">
   <p class="eyebrow">The long war, in order</p>
@@ -22,12 +26,17 @@ const total = omnibuses.reduce((n, o) => n + o.items.length, 0);
   <div class="heresy-tools">
     <label for="heresy-search">Search</label>
     <input id="heresy-search" type="search" placeholder="Title, omnibus, anthology code…" autocomplete="off" />
-    <div class="progress" aria-hidden="true"><span id="heresy-bar"></span></div>
-    <strong id="heresy-count">0 / {total}</strong>
+    <div class="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax={total} aria-valuenow="0" id="heresy-progress"><span id="heresy-bar"></span></div>
+    <strong id="heresy-count" aria-live="polite">0 / {total}</strong>
+    <div class="heresy-actions">
+      <button type="button" id="heresy-export">Export progress</button>
+      <label class="heresy-import">Import<input type="file" id="heresy-import" accept="application/json,.json" hidden /></label>
+      <button type="button" id="heresy-reset">Reset</button>
+    </div>
   </div>
 
   {omnibuses.map((o) => (
-    <article class="omnibus" data-search={`${o.numeral} ${o.title} ${o.theme} ${o.items.join(' ')}`.toLowerCase()}>
+    <article class="omnibus" data-head={`${o.numeral} ${o.title} ${o.theme}`.toLowerCase()} data-search={`${o.numeral} ${o.title} ${o.theme} ${o.items.join(' ')}`.toLowerCase()}>
       <div class="omnibus-head">
         <div>
           <div class="numeral">Omnibus {o.numeral}</div>
@@ -38,11 +47,12 @@ const total = omnibuses.reduce((n, o) => n + o.items.length, 0);
       </div>
       <ol class="reading">
         {o.items.map((item, i) => {
-          const id = `${o.numeral}-${i}`;
+          const id = stableId(o.numeral, item);
+          const oldId = `${o.numeral}-${i}`;
           return (
             <li data-item={item.toLowerCase()}>
               <label>
-                <input type="checkbox" data-progress={id} />
+                <input type="checkbox" data-progress={id} data-old-progress={oldId} />
                 <span>{item}</span>
               </label>
             </li>
@@ -60,42 +70,84 @@ const total = omnibuses.reduce((n, o) => n + o.items.length, 0);
 </Base>
 
 <script>
-  const KEY = 'calibanhq-heresy-progress-v1';
+  const KEY = 'calibanhq-heresy-progress-v2';
+  const OLD_KEY = 'calibanhq-heresy-progress-v1';
   const boxes = [...document.querySelectorAll<HTMLInputElement>('input[data-progress]')];
   const count = document.getElementById('heresy-count')!;
   const bar = document.getElementById('heresy-bar')!;
+  const progress = document.getElementById('heresy-progress')!;
   let saved: Record<string, boolean> = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { saved = {}; }
+  if (!Object.keys(saved).length) {
+    // Migrate v1 positional IDs to stable IDs, once.
+    try {
+      const old: Record<string, boolean> = JSON.parse(localStorage.getItem(OLD_KEY) || '{}');
+      boxes.forEach((b) => { if (old[b.dataset.oldProgress!]) saved[b.dataset.progress!] = true; });
+      if (Object.keys(saved).length) localStorage.setItem(KEY, JSON.stringify(saved));
+    } catch { /* nothing to migrate */ }
+  }
 
+  function persist() { localStorage.setItem(KEY, JSON.stringify(saved)); }
   function refresh() {
     const done = boxes.filter((b) => b.checked).length;
     count.textContent = `${done} / ${boxes.length}`;
     bar.style.width = boxes.length ? `${(done / boxes.length) * 100}%` : '0%';
+    progress.setAttribute('aria-valuenow', String(done));
     boxes.forEach((b) => b.closest('li')?.classList.toggle('done', b.checked));
   }
+  function apply() {
+    boxes.forEach((b) => { b.checked = !!saved[b.dataset.progress!]; });
+    refresh();
+  }
   boxes.forEach((b) => {
-    b.checked = !!saved[b.dataset.progress!];
     b.addEventListener('change', () => {
-      saved[b.dataset.progress!] = b.checked;
-      localStorage.setItem(KEY, JSON.stringify(saved));
-      refresh();
+      if (b.checked) saved[b.dataset.progress!] = true; else delete saved[b.dataset.progress!];
+      persist(); refresh();
     });
   });
-  refresh();
+  apply();
+
+  document.getElementById('heresy-export')!.addEventListener('click', () => {
+    const payload = { site: 'calibanhq.com/heresy', version: 2, exported: new Date().toISOString(), progress: saved };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = 'calibanhq-heresy-progress.json'; a.click();
+    URL.revokeObjectURL(url);
+  });
+  document.getElementById('heresy-import')!.addEventListener('change', async (e) => {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      const incoming = data.progress ?? data;
+      if (typeof incoming !== 'object' || incoming === null) throw new Error('bad file');
+      const known = new Set(boxes.map((b) => b.dataset.progress!));
+      const clean: Record<string, boolean> = {};
+      Object.entries(incoming).forEach(([k, v]) => { if (known.has(k) && v) clean[k] = true; });
+      if (!confirm(`Replace current progress with ${Object.keys(clean).length} ticked entries from this file?`)) return;
+      saved = clean; persist(); apply();
+    } catch { alert('That file does not look like a CalibanHQ progress export.'); }
+    (e.target as HTMLInputElement).value = '';
+  });
+  document.getElementById('heresy-reset')!.addEventListener('click', () => {
+    if (!confirm('Clear all Heresy reading progress in this browser?')) return;
+    saved = {}; persist(); apply();
+  });
 
   const search = document.getElementById('heresy-search') as HTMLInputElement;
   search.addEventListener('input', () => {
     const q = search.value.trim().toLowerCase();
     document.querySelectorAll<HTMLElement>('.omnibus').forEach((card) => {
-      const hit = !q || card.dataset.search?.includes(q);
-      card.style.display = hit ? '' : 'none';
-      if (hit && q) {
-        card.querySelectorAll<HTMLElement>('li[data-item]').forEach((li) => {
-          li.style.display = li.dataset.item?.includes(q) || card.dataset.search?.startsWith(q) ? '' : 'none';
-        });
-      } else {
-        card.querySelectorAll<HTMLElement>('li[data-item]').forEach((li) => (li.style.display = ''));
-      }
+      const items = [...card.querySelectorAll<HTMLElement>('li[data-item]')];
+      if (!q) { card.style.display = ''; items.forEach((li) => (li.style.display = '')); return; }
+      const headHit = card.dataset.head?.includes(q);
+      let anyItem = false;
+      items.forEach((li) => {
+        const show = headHit || li.dataset.item?.includes(q);
+        li.style.display = show ? '' : 'none';
+        if (show) anyItem = true;
+      });
+      card.style.display = headHit || anyItem ? '' : 'none';
     });
   });
 </script>
