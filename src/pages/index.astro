@@ -9,20 +9,51 @@ const posts = (await getCollection('writing')).sort((a, b) => b.data.date.valueO
 <Base>
   <section slot="hero" class="hero">
     <div class="wrap hero-inner">
+      <p class="eyebrow">From the forests of Caliban</p>
       <h1>CalibanHQ</h1>
-      <p class="lede">Game servers, projects, writing and tools, all in one place.</p>
+      <p class="lede">Game servers, projects, writing, tools, and one very long Horus Heresy reading list.</p>
+      <div class="hero-actions">
+        <a class="button" href="/servers/">Join a server</a>
+        <a class="button ghost" href="/heresy/">Heresy reading order</a>
+      </div>
     </div>
     <Forest />
   </section>
 
   <section>
-    <h2>Game servers</h2>
+    <div class="section-head">
+      <h2>Game servers</h2>
+      <p><a href="/servers/">Rules and connection details</a></p>
+    </div>
     <ServerBoard />
-    <p style="margin-top:1rem"><a href="/servers/">Rules and connection details</a></p>
   </section>
 
   <section>
-    <h2>Latest writing</h2>
+    <div class="section-head">
+      <h2>Explore</h2>
+      <p>Everything that lives here.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <h3><a href="/heresy/">Horus Heresy reading order</a></h3>
+        <p>Twenty-one omnibuses from Horus Rising to the Siege of Terra, with a progress tracker.</p>
+      </article>
+      <article class="card">
+        <h3><a href="/projects/">Projects</a></h3>
+        <p>Things built, tinkered with, and occasionally finished.</p>
+      </article>
+      <article class="card">
+        <h3><a href="/writing/">Writing</a></h3>
+        <p>Notes from CalibanHQ, as they happen.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Latest writing</h2>
+      <p><a href="/writing/">All posts</a></p>
+    </div>
     <ul class="entries">
       {posts.map((p) => (
         <li>
