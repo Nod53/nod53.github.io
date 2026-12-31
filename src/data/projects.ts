@@ -1,15 +1,20 @@
 export interface Project {
   name: string;
   description: string;
-  repo?: string;  // GitHub URL
-  demo?: string;  // live URL
+  repo?: string;
+  demo?: string;
 }
 
 export const projects: Project[] = [
-  // {
-  //   name: 'Project name',
-  //   description: 'One sentence on what it does.',
-  //   repo: 'https://github.com/nod53/project-name',
-  //   demo: 'https://example.com',
-  // },
+  {
+    name: 'CalibanHQ',
+    description: 'This site. An Astro static site on GitHub Pages, Dark Angels green and brass, home to the servers, writing and the reading order.',
+    repo: 'https://github.com/Nod53/nod53.github.io',
+    demo: 'https://calibanhq.com/',
+  },
+  {
+    name: 'Horus Heresy reading order',
+    description: 'Twenty-one omnibuses, 243 entries, with search and a progress tracker that saves in your browser. Adapted with credit from the Horus Heresy Omnibus Project.',
+    demo: 'https://calibanhq.com/heresy/',
+  },
 ];
