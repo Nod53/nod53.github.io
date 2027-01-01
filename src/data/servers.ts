@@ -14,7 +14,7 @@ export interface Server {
 export const servers: Server[] = [
   {
     game: 'Palworld',
-    host: 'palworld.calibanhq.com',
+    host: 'palworld.orderofcaliban.com',
     port: 8211,
     status: 'none',
     blurb: 'Palworld dedicated server. Grab the address, join in game, bring a Pal you are proud of.',
@@ -22,14 +22,14 @@ export const servers: Server[] = [
   },
   {
     game: 'Minecraft',
-    host: 'minecraft.calibanhq.com',
+    host: 'minecraft.orderofcaliban.com',
     status: 'minecraft',
     blurb: 'Minecraft Java server. The board above shows live status and player count for this one.',
     rules: ['Be decent to other players.'],
   },
   {
     game: 'Valheim',
-    host: 'valheim.calibanhq.com',
+    host: 'valheim.orderofcaliban.com',
     port: 2456,
     status: 'none',
     blurb: 'Valheim dedicated server. Vikings, boats, and at least one longhouse that took too long.',
@@ -37,7 +37,7 @@ export const servers: Server[] = [
   },
   {
     game: 'Terraria',
-    host: 'terraria.calibanhq.com',
+    host: 'terraria.orderofcaliban.com',
     port: 7777,
     status: 'none',
     blurb: 'Terraria dedicated server. Dig, build, and try not to summon anything you cannot kill.',
