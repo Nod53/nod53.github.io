@@ -583,6 +583,16 @@ export const wanted: BookGroup[] = [
     ]
   },
   {
+    "name": "Horus Heresy Characters",
+    "books": [
+      {
+        "title": "Sigismund: The Eternal Crusader",
+        "author": "John French",
+        "note": "Holy grail"
+      }
+    ]
+  },
+  {
     "name": "Dark Angels",
     "books": [
       {
