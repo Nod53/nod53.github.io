@@ -454,6 +454,11 @@ export const owned: BookGroup[] = [
       {"title": "Lords of Mars", "author": "Graham McNeill", "note": "Forges of Mars trilogy, book 2"},
       {"title": "Gods of Mars", "author": "Graham McNeill", "note": "Forges of Mars trilogy, book 3"},
       {
+        "title": "Daemonhammer",
+        "author": "Darius Hinks",
+        "note": "Paperback, on its way, est. 8 to 16 Jan 2027"
+      },
+      {
         "title": "Ghost Legion"
       },
       {
@@ -486,6 +491,21 @@ export const owned: BookGroup[] = [
         "title": "Bjorn: The Fell-Handed",
         "author": "Justin D Hill",
         "note": "Limited edition, copy 1571"
+      }
+    ]
+  },
+  {
+    "name": "Horus Heresy Characters",
+    "books": [
+      {
+        "title": "Zardu Layak: The Crimson Apostle",
+        "author": "Rich McCormick",
+        "note": "Hardback, on its way, est. 8 to 16 Jan 2027"
+      },
+      {
+        "title": "Raldoron: Revenant",
+        "author": "Guy Haley",
+        "note": "Standard hardback, on its way, est. 8 to 16 Jan 2027"
       }
     ]
   },
