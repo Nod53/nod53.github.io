@@ -184,6 +184,10 @@ export const owned: BookGroup[] = [
         "note": "Book 44"
       },
       {
+        "title": "The Silent War",
+        "note": "Book 37, hardback"
+      },
+      {
         "title": "Tallarn",
         "note": "Book 45, on its way"
       },
@@ -527,10 +531,6 @@ export const wanted: BookGroup[] = [
   {
     "name": "Horus Heresy, main series",
     "books": [
-      {
-        "title": "The Silent War",
-        "note": "Book 37"
-      },
       {
         "title": "Corax",
         "note": "Book 40"
