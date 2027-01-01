@@ -17,14 +17,14 @@ export const servers: Server[] = [
     host: 'palworld.calibanhq.com',
     port: 8211,
     status: 'none',
-    blurb: 'Dedicated Palworld server.',
+    blurb: 'Palworld dedicated server. Grab the address, join in game, bring a Pal you are proud of.',
     rules: ['Be decent to other players.'],
   },
   {
     game: 'Minecraft',
     host: 'minecraft.calibanhq.com',
     status: 'minecraft',
-    blurb: 'Minecraft Java server.',
+    blurb: 'Minecraft Java server. The board above shows live status and player count for this one.',
     rules: ['Be decent to other players.'],
   },
   {
@@ -32,7 +32,7 @@ export const servers: Server[] = [
     host: 'valheim.calibanhq.com',
     port: 2456,
     status: 'none',
-    blurb: 'Dedicated Valheim server.',
+    blurb: 'Valheim dedicated server. Vikings, boats, and at least one longhouse that took too long.',
     rules: ['Be decent to other players.'],
   },
   {
@@ -40,7 +40,7 @@ export const servers: Server[] = [
     host: 'terraria.calibanhq.com',
     port: 7777,
     status: 'none',
-    blurb: 'Dedicated Terraria server.',
+    blurb: 'Terraria dedicated server. Dig, build, and try not to summon anything you cannot kill.',
     rules: ['Be decent to other players.'],
   },
 ];

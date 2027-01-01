@@ -7,10 +7,10 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    name: 'CalibanHQ',
+    name: 'Order of Caliban',
     description: 'This site. An Astro static site on GitHub Pages, Dark Angels green and brass, home to the servers, writing and the reading order.',
     repo: 'https://github.com/Nod53/nod53.github.io',
-    demo: 'https://calibanhq.com/',
+    demo: 'https://orderofcaliban.com/',
   },
   {
     name: 'Discord weather bot',
@@ -19,6 +19,6 @@ export const projects: Project[] = [
   {
     name: 'Horus Heresy reading order',
     description: 'Twenty-one omnibuses, 243 entries, with search and a progress tracker that saves in your browser. Adapted with credit from the Horus Heresy Omnibus Project.',
-    demo: 'https://calibanhq.com/heresy/',
+    demo: 'https://orderofcaliban.com/heresy/',
   },
 ];

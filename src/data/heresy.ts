@@ -1,5 +1,5 @@
 // Reading order adapted with credit from the Horus Heresy Omnibus Project.
-// Titles and sequence are factual bibliography; descriptions are CalibanHQ's own.
+// Titles and sequence are factual bibliography; descriptions are the Order of Caliban's own.
 export interface Omnibus { numeral: string; title: string; theme: string; source: string; items: string[]; }
 
 export const omnibuses: Omnibus[] = [
