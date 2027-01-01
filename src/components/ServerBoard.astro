@@ -6,8 +6,14 @@ import { servers, address } from '../data/servers';
     <li data-host={s.host} data-status={s.status}>
       <span class="game">{s.game}</span>
       <span class="addr"><code>{address(s)}</code><button type="button" data-copy={address(s)}>Copy</button></span>
-      <span class="status" data-state="unknown">{s.status === 'none' ? 'Listed' : 'Checking'}</span>
-      <span class="muted players"></span>
+      {s.status === 'minecraft' ? (
+        <>
+          <span class="status" data-state="unknown">Checking</span>
+          <span class="muted players"></span>
+        </>
+      ) : (
+        <span class="muted">Address ready to copy</span>
+      )}
     </li>
   ))}
 </ul>
@@ -19,7 +25,10 @@ import { servers, address } from '../data/servers';
         await navigator.clipboard.writeText(btn.dataset.copy ?? '');
         btn.textContent = 'Copied';
       } catch {
-        btn.textContent = 'Copy failed';
+        const range = document.createRange();
+        const code = btn.closest('.addr')?.querySelector('code');
+        if (code) { range.selectNodeContents(code); const sel = getSelection(); sel?.removeAllRanges(); sel?.addRange(range); }
+        btn.textContent = 'Select and copy';
       }
       setTimeout(() => (btn.textContent = 'Copy'), 1500);
     });
