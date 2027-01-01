@@ -85,3 +85,11 @@ footer{border-top:1px solid var(--line-soft);color:var(--muted);font-size:.92rem
 .heresy-actions button,.heresy-import{font:inherit;font-size:.88rem;color:var(--bone);background:transparent;border:1px solid var(--line);border-radius:999px;padding:.35em .9em;cursor:pointer}
 .heresy-actions button:hover,.heresy-import:hover{border-color:var(--brass)}
 .heresy-import:focus-within{outline:2px solid var(--brass2);outline-offset:3px}
+
+/* Heresy batch 4 */
+.heresy-tools select{font:inherit;color:var(--bone);background:#050b08;border:1px solid var(--line);border-radius:999px;padding:.55rem .9rem;max-width:100%}
+.heresy-hide{display:inline-flex;align-items:center;gap:.45rem;cursor:pointer}
+.heresy-hide input{accent-color:var(--brass)}
+.omnibus-progress{display:grid;justify-items:end;gap:.35rem;min-width:9rem}
+.omnibus-progress .progress{width:9rem;flex:none}
+.reading li.flash label{outline:2px solid var(--brass2);outline-offset:3px;border-radius:4px}
