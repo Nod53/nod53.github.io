@@ -7,7 +7,7 @@ const total = omnibuses.reduce((n, o) => n + o.items.length, 0);
 const slug = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const stableId = (numeral: string, item: string) => `${numeral.toLowerCase()}--${slug(item)}`;
 ---
-<Base title="Horus Heresy reading order" description="A 21-omnibus Horus Heresy reading order, kept at CalibanHQ with a personal progress tracker.">
+<Base title="Horus Heresy reading order" description="A 21-omnibus Horus Heresy reading order, kept at Order of Caliban with a personal progress tracker.">
   <p class="eyebrow">The long war, in order</p>
   <h1>Horus Heresy reading order</h1>
   <p class="lede">Twenty-one story packages, {total} entries, from Horus Rising to the Siege of Terra.</p>
@@ -108,10 +108,10 @@ const stableId = (numeral: string, item: string) => `${numeral.toLowerCase()}--$
   apply();
 
   document.getElementById('heresy-export')!.addEventListener('click', () => {
-    const payload = { site: 'calibanhq.com/heresy', version: 2, exported: new Date().toISOString(), progress: saved };
+    const payload = { site: 'orderofcaliban.com/heresy', version: 2, exported: new Date().toISOString(), progress: saved };
     const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
     const a = document.createElement('a');
-    a.href = url; a.download = 'calibanhq-heresy-progress.json'; a.click();
+    a.href = url; a.download = 'orderofcaliban-heresy-progress.json'; a.click();
     URL.revokeObjectURL(url);
   });
   document.getElementById('heresy-import')!.addEventListener('change', async (e) => {
@@ -126,7 +126,7 @@ const stableId = (numeral: string, item: string) => `${numeral.toLowerCase()}--$
       Object.entries(incoming).forEach(([k, v]) => { if (known.has(k) && v) clean[k] = true; });
       if (!confirm(`Replace current progress with ${Object.keys(clean).length} ticked entries from this file?`)) return;
       saved = clean; persist(); apply();
-    } catch { alert('That file does not look like a CalibanHQ progress export.'); }
+    } catch { alert('That file does not look like a Order of Caliban progress export.'); }
     (e.target as HTMLInputElement).value = '';
   });
   document.getElementById('heresy-reset')!.addEventListener('click', () => {
