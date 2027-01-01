@@ -28,7 +28,14 @@ const stableId = (numeral: string, item: string) => `${numeral.toLowerCase()}--$
     <input id="heresy-search" type="search" placeholder="Title, omnibus, anthology code…" autocomplete="off" />
     <div class="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax={total} aria-valuenow="0" id="heresy-progress"><span id="heresy-bar"></span></div>
     <strong id="heresy-count" aria-live="polite">0 / {total}</strong>
+    <label for="heresy-jump">Jump to</label>
+    <select id="heresy-jump">
+      <option value="">Choose an omnibus…</option>
+      {omnibuses.map((o) => <option value={`omnibus-${o.numeral.toLowerCase()}`}>{o.numeral}. {o.title}</option>)}
+    </select>
+    <label class="heresy-hide"><input type="checkbox" id="heresy-hide-done" /> Hide completed</label>
     <div class="heresy-actions">
+      <button type="button" id="heresy-next">Next unread</button>
       <button type="button" id="heresy-export">Export progress</button>
       <label class="heresy-import">Import<input type="file" id="heresy-import" accept="application/json,.json" hidden /></label>
       <button type="button" id="heresy-reset">Reset</button>
@@ -36,14 +43,17 @@ const stableId = (numeral: string, item: string) => `${numeral.toLowerCase()}--$
   </div>
 
   {omnibuses.map((o) => (
-    <article class="omnibus" data-head={`${o.numeral} ${o.title} ${o.theme}`.toLowerCase()} data-search={`${o.numeral} ${o.title} ${o.theme} ${o.items.join(' ')}`.toLowerCase()}>
+    <article class="omnibus" id={`omnibus-${o.numeral.toLowerCase()}`} data-head={`${o.numeral} ${o.title} ${o.theme}`.toLowerCase()} data-search={`${o.numeral} ${o.title} ${o.theme} ${o.items.join(' ')}`.toLowerCase()}>
       <div class="omnibus-head">
         <div>
           <div class="numeral">Omnibus {o.numeral}</div>
           <h2>{o.title}</h2>
           <p class="theme">{o.theme}</p>
         </div>
-        <span class="muted">{o.items.length} entries</span>
+        <div class="omnibus-progress">
+          <span class="muted" data-omnibus-count>0 / {o.items.length} read</span>
+          <div class="progress" role="progressbar" aria-label={`Omnibus ${o.numeral} progress`} aria-valuemin="0" aria-valuemax={o.items.length} aria-valuenow="0" data-omnibus-bar-wrap><span data-omnibus-bar></span></div>
+        </div>
       </div>
       <ol class="reading">
         {o.items.map((item, i) => {
@@ -94,6 +104,16 @@ const stableId = (numeral: string, item: string) => `${numeral.toLowerCase()}--$
     bar.style.width = boxes.length ? `${(done / boxes.length) * 100}%` : '0%';
     progress.setAttribute('aria-valuenow', String(done));
     boxes.forEach((b) => b.closest('li')?.classList.toggle('done', b.checked));
+    document.querySelectorAll<HTMLElement>('.omnibus').forEach((card) => {
+      const cardBoxes = [...card.querySelectorAll<HTMLInputElement>('input[data-progress]')];
+      const cardDone = cardBoxes.filter((b) => b.checked).length;
+      const label = card.querySelector<HTMLElement>('[data-omnibus-count]');
+      if (label) label.textContent = `${cardDone} / ${cardBoxes.length} read`;
+      const cardBar = card.querySelector<HTMLElement>('[data-omnibus-bar]');
+      if (cardBar) cardBar.style.width = cardBoxes.length ? `${(cardDone / cardBoxes.length) * 100}%` : '0%';
+      card.querySelector('[data-omnibus-bar-wrap]')?.setAttribute('aria-valuenow', String(cardDone));
+    });
+    filter();
   }
   function apply() {
     boxes.forEach((b) => { b.checked = !!saved[b.dataset.progress!]; });
@@ -134,20 +154,56 @@ const stableId = (numeral: string, item: string) => `${numeral.toLowerCase()}--$
     saved = {}; persist(); apply();
   });
 
-  const search = document.getElementById('heresy-search') as HTMLInputElement;
-  search.addEventListener('input', () => {
-    const q = search.value.trim().toLowerCase();
+  function filter() {
+    const searchEl = document.getElementById('heresy-search') as HTMLInputElement | null;
+    const hideEl = document.getElementById('heresy-hide-done') as HTMLInputElement | null;
+    const q = searchEl?.value.trim().toLowerCase() ?? '';
+    const hideDone = !!hideEl?.checked;
     document.querySelectorAll<HTMLElement>('.omnibus').forEach((card) => {
       const items = [...card.querySelectorAll<HTMLElement>('li[data-item]')];
-      if (!q) { card.style.display = ''; items.forEach((li) => (li.style.display = '')); return; }
-      const headHit = card.dataset.head?.includes(q);
-      let anyItem = false;
+      const headHit = !!q && card.dataset.head?.includes(q);
+      let anyVisible = false;
       items.forEach((li) => {
-        const show = headHit || li.dataset.item?.includes(q);
+        const box = li.querySelector<HTMLInputElement>('input[data-progress]');
+        const matchesSearch = !q || headHit || li.dataset.item?.includes(q);
+        const show = matchesSearch && !(hideDone && box?.checked);
         li.style.display = show ? '' : 'none';
-        if (show) anyItem = true;
+        if (show) anyVisible = true;
       });
-      card.style.display = headHit || anyItem ? '' : 'none';
+      // A heading match keeps the card visible even if hide-completed
+      // empties it, so search results never vanish without explanation.
+      card.style.display = anyVisible || headHit ? '' : 'none';
     });
+  }
+  const search = document.getElementById('heresy-search') as HTMLInputElement;
+  search.addEventListener('input', filter);
+  document.getElementById('heresy-hide-done')!.addEventListener('change', filter);
+
+  document.getElementById('heresy-jump')!.addEventListener('change', (e) => {
+    const id = (e.target as HTMLSelectElement).value;
+    if (!id) return;
+    // Clear filters that could hide the target card.
+    search.value = '';
+    (document.getElementById('heresy-hide-done') as HTMLInputElement).checked = false;
+    filter();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('heresy-next')!.addEventListener('click', (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    const next = boxes.find((b) => !b.checked);
+    if (!next) {
+      btn.textContent = 'All read';
+      setTimeout(() => (btn.textContent = 'Next unread'), 2000);
+      return;
+    }
+    search.value = '';
+    (document.getElementById('heresy-hide-done') as HTMLInputElement).checked = false;
+    filter();
+    const li = next.closest('li')!;
+    li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    li.classList.add('flash');
+    setTimeout(() => li.classList.remove('flash'), 2000);
+    next.focus({ preventScroll: true });
   });
 </script>

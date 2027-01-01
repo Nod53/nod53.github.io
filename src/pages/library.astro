@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import { owned, wanted } from '../data/library';
+const ownedTotal = owned.reduce((n, g) => n + g.books.length, 0);
+const wantedTotal = wanted.reduce((n, g) => n + g.books.length, 0);
+---
+<Base title="Library" description="The books on Nod's shelves, and the ones still being hunted, at Order of Caliban.">
+  <p class="eyebrow">The shelves of Caliban</p>
+  <h1>Library</h1>
+  <p class="lede">What is on my shelves, and what I am still looking for.</p>
+  <p>
+    {ownedTotal} books owned, counting copies where a title is held in more than one edition, across the Horus Heresy, the Siege of Terra, the Primarchs
+    novels, the Dark Angels and the wider Warhammer 40,000 range. The hunt list below is
+    the gap: {wantedTotal} books between me and a complete run. If you have a spare copy of
+    one of those gathering dust, I would love to hear about it.
+  </p>
+
+  <div class="heresy-tools">
+    <label for="library-search">Search</label>
+    <input id="library-search" type="search" placeholder="Title, author or contained story…" autocomplete="off" />
+    <strong id="library-count" aria-live="polite"></strong>
+  </div>
+
+  <section aria-labelledby="looking-for">
+    <div class="section-head">
+      <h2 id="looking-for">Looking for</h2>
+      <p>{wantedTotal} books still to find.</p>
+    </div>
+    {wanted.map((g) => (
+      <article class="omnibus" data-group>
+        <div class="omnibus-head">
+          <div>
+            <div class="numeral">{g.books.length} wanted</div>
+            <h2>{g.name}</h2>
+          </div>
+        </div>
+        <ol class="reading">
+          {g.books.map((book) => (
+            <li data-search={`${book.title} ${book.author ?? ''} ${book.note ?? ''} ${g.name}`.toLowerCase()}>
+              {book.title}
+              {book.note && <span class="muted"> · {book.note}</span>}
+              {book.author && <span class="muted"> · {book.author}</span>}
+            </li>
+          ))}
+        </ol>
+      </article>
+    ))}
+  </section>
+
+  <section aria-labelledby="owned">
+    <div class="section-head">
+      <h2 id="owned">On the shelves</h2>
+      <p>{ownedTotal} books owned.</p>
+    </div>
+    {owned.map((g) => (
+      <article class="omnibus" data-group>
+        <div class="omnibus-head">
+          <div>
+            <div class="numeral">{g.books.length} owned</div>
+            <h2>{g.name}</h2>
+          </div>
+        </div>
+        <ol class="reading">
+          {g.books.map((book) => (
+            <li data-search={`${book.title} ${book.author ?? ''} ${book.note ?? ''} ${g.name} ${(book.contents ?? []).join(' ')}`.toLowerCase()}>
+              {book.title}
+              {book.note && <span class="muted"> · {book.note}</span>}
+              {book.author && <span class="muted"> · {book.author}</span>}
+              {book.contents && (
+                <details>
+                  <summary>Contents ({book.contents.length})</summary>
+                  <ul>
+                    {book.contents.map((story) => <li>{story} <span class="muted">in {book.title}</span></li>)}
+                  </ul>
+                </details>
+              )}
+            </li>
+          ))}
+        </ol>
+      </article>
+    ))}
+  </section>
+
+  <script>
+    const input = document.getElementById('library-search');
+    const count = document.getElementById('library-count');
+    const items = [...document.querySelectorAll('[data-search]')];
+    const groups = [...document.querySelectorAll('[data-group]')];
+    const apply = () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      for (const item of items) {
+        const hit = !q || item.dataset.search.includes(q);
+        item.hidden = !hit;
+        if (hit) shown += 1;
+      }
+      for (const group of groups) {
+        group.hidden = ![...group.querySelectorAll('[data-search]')].some((i) => !i.hidden);
+      }
+      count.textContent = q ? `${shown} of ${items.length} shown` : '';
+    };
+    input.addEventListener('input', apply);
+  </script>
+</Base>
