@@ -23,8 +23,9 @@ export const servers: Server[] = [
   {
     game: 'Minecraft',
     host: 'minecraft.orderofcaliban.com',
+    port: 19132,
     status: 'minecraft',
-    blurb: 'Minecraft Java server. The board above shows live status and player count for this one.',
+    blurb: 'Minecraft Bedrock server. Add it in game with the address and port above. The board shows live status and player count for this one.',
     rules: ['Be decent to other players.'],
   },
   {
