@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://calibanhq.com/sitemap.xml
+Sitemap: https://orderofcaliban.com/sitemap.xml
