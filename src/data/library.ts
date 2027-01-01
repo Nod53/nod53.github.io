@@ -581,5 +581,19 @@ export const wanted: BookGroup[] = [
         "title": "Sanguinius: The Great Angel"
       }
     ]
+  },
+  {
+    "name": "Dark Angels",
+    "books": [
+      {
+        "title": "The Book of the Lion",
+        "note": "Anthology, 2013"
+      },
+      {
+        "title": "Eye of Terror",
+        "author": "Barrington J. Bayley",
+        "note": "1999"
+      }
+    ]
   }
 ];
