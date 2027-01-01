@@ -1,11 +1,11 @@
 ---
 import '../styles/global.css';
 interface Props { title?: string; description?: string; }
-const { title, description = 'Game servers, projects, writing, tools and the Horus Heresy reading order from CalibanHQ.' } = Astro.props;
-const fullTitle = title ? `${title} | CalibanHQ` : 'CalibanHQ';
+const { title, description = 'Game servers, projects, writing, tools and the Horus Heresy reading order from Order of Caliban.' } = Astro.props;
+const fullTitle = title ? `${title} | Order of Caliban` : 'Order of Caliban';
 const path = Astro.url.pathname;
-const canonical = new URL(path, Astro.site ?? 'https://calibanhq.com').href;
-const ogImage = new URL('/og.png', Astro.site ?? 'https://calibanhq.com').href;
+const canonical = new URL(path, Astro.site ?? 'https://orderofcaliban.com').href;
+const ogImage = new URL('/og.png', Astro.site ?? 'https://orderofcaliban.com').href;
 const nav = [
   { href: '/servers/', label: 'Servers' },
   { href: '/heresy/', label: 'Heresy' },
@@ -25,7 +25,7 @@ const nav = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="CalibanHQ" />
+    <meta property="og:site_name" content="Order of Caliban" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -43,10 +43,10 @@ const nav = [
     <a class="skip" href="#main">Skip to content</a>
     <header class="site">
       <div class="wrap">
-        <a class="brand" href="/" aria-label="CalibanHQ home"><span class="brand-mark" aria-hidden="true">◆</span> Caliban<span>HQ</span></a>
+        <a class="brand" href="/" aria-label="Order of Caliban home"><span class="brand-mark" aria-hidden="true">◆</span> Order of <span>Caliban</span></a>
         <nav aria-label="Main">
           {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
-          <a class="ig-link" href="https://www.instagram.com/jmac.53/" aria-label="CalibanHQ on Instagram, @jmac.53"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a class="ig-link" href="https://www.instagram.com/jmac.53/" aria-label="Order of Caliban on Instagram, @jmac.53"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
         </nav>
       </div>
     </header>
@@ -54,7 +54,7 @@ const nav = [
     <main id="main" class="wrap"><slot /></main>
     <footer>
       <div class="wrap footer-grid">
-        <p><strong>CalibanHQ</strong><br />Servers, projects, writing and a very long reading list.</p>
+        <p><strong>Order of Caliban</strong><br />Servers, projects, writing and a very long reading list.</p>
         <p class="muted">Unofficial fan site. Warhammer and Horus Heresy are trademarks of Games Workshop.<br />
         <a href="https://www.instagram.com/jmac.53/">Instagram @jmac.53</a> · <a href="https://github.com/nod53">GitHub</a></p>
       </div>
