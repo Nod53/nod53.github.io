@@ -8,7 +8,7 @@ function rng(seed: number) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-const W = 1440, H = 260;
+const W = 2400, H = 260;
 function layer(seed: number, count: number, minH: number, maxH: number) {
   const r = rng(seed);
   let d = '';
@@ -29,9 +29,9 @@ function layer(seed: number, count: number, minH: number, maxH: number) {
   }
   return d + `M0,${H} L${W},${H} L${W},${H - 6} L0,${H - 6} Z`;
 }
-const far = layer(7, 46, 90, 190);
-const mid = layer(21, 34, 120, 235);
-const near = layer(63, 22, 150, 260);
+const far = layer(7, 76, 80, 150);
+const mid = layer(21, 56, 100, 185);
+const near = layer(63, 36, 120, 205);
 ---
 <svg class="forest" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
   <path d={far} fill="#0d2417" />
