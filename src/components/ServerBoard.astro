@@ -3,7 +3,7 @@ import { servers, address } from '../data/servers';
 ---
 <ul class="board">
   {servers.map((s) => (
-    <li data-host={s.host} data-status={s.status}>
+    <li data-host={address(s)} data-status={s.status}>
       <span class="game">{s.game}</span>
       <span class="addr"><code>{address(s)}</code><button type="button" data-copy={address(s)}>Copy</button></span>
       {s.status === 'minecraft' ? (
@@ -38,7 +38,7 @@ import { servers, address } from '../data/servers';
     const status = row.querySelector<HTMLElement>('.status')!;
     const players = row.querySelector<HTMLElement>('.players')!;
     try {
-      const res = await fetch(`https://api.mcsrvstat.us/3/${row.dataset.host}`);
+      const res = await fetch(`https://api.mcsrvstat.us/bedrock/3/${row.dataset.host}`);
       const data = await res.json();
       if (data.online) {
         status.dataset.state = 'online';
