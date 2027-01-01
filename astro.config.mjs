@@ -1,5 +1,5 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://calibanhq.com',
+  site: 'https://orderofcaliban.com',
 });
