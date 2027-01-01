@@ -15,7 +15,7 @@ Horus Rising to the Siege of Terra. It is the best map of the Heresy I have
 found, and I did not want it living only on someone else's website. Sites
 disappear. Reading lists built over years disappear with them.
 
-So it lives here now, at [calibanhq.com/heresy](/heresy/), with a tracker that
+So it lives here now, at [orderofcaliban.com/heresy](/heresy/), with a tracker that
 saves your progress in your browser and export/import so years of ticking boxes
 survive a new phone or a cleared cache. The summaries are mine, the sequence is
 theirs, and every omnibus links back to the full guide.
