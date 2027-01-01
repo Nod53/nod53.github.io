@@ -13,6 +13,10 @@ export const projects: Project[] = [
     demo: 'https://calibanhq.com/',
   },
   {
+    name: 'Discord weather bot',
+    description: 'A small bot running on a Raspberry Pi that posts Melbourne weather to Discord, built on Open-Meteo data.',
+  },
+  {
     name: 'Horus Heresy reading order',
     description: 'Twenty-one omnibuses, 243 entries, with search and a progress tracker that saves in your browser. Adapted with credit from the Horus Heresy Omnibus Project.',
     demo: 'https://calibanhq.com/heresy/',
