@@ -342,15 +342,9 @@ export const owned: BookGroup[] = [
       {
         "title": "Legends of the Dark Angels",
         "author": "Gav Thorpe and C Z Dunn",
-        "note": "Omnibus"
+        "note": "Omnibus, includes Knights of Caliban"
 ,
         "contents": ["Angels of Darkness (Gav Thorpe)", "The Purging of Kadillus (Gav Thorpe)", "Azrael (Gav Thorpe)", "Azrael: Protector of Secrets (C Z Dunn)", "The Eye of Ezekiel (C Z Dunn)", "Dark Vengeance (C Z Dunn)", "Easy Prey (C Z Dunn)", "Malediction (C Z Dunn)"]
-      },
-      {
-        "title": "Knights of Caliban",
-        "note": "Omnibus"
-,
-        "contents": ["The Purging of Kadillus (Gav Thorpe)", "Angels of Darkness (Gav Thorpe)", "Azrael (Gav Thorpe)"]
       },
       {
         "title": "Lazarus: Enmity's Edge",
